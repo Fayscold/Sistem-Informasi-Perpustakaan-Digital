@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Admin
+actor Petugas
+actor Anggota
+
+rectangle "Sistem Informasi Perpustakaan Digital" {
+
+    usecase "Login" as UC1
+
+    usecase "Kelola Data Buku" as UC2
+    usecase "Kelola Data Kategori" as UC3
+    usecase "Kelola Data Anggota" as UC4
+    usecase "Kelola Data Petugas" as UC5
+
+    usecase "Cari Buku" as UC6
+    usecase "Lihat Riwayat Peminjaman" as UC7
+
+    usecase "Proses Peminjaman" as UC8
+    usecase "Proses Pengembalian" as UC9
+
+    usecase "Periksa Ketersediaan Buku" as UC10
+    usecase "Perbarui Status Ketersediaan Buku" as UC11
+    usecase "Hitung Denda" as UC12
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+
+Petugas --> UC1
+Petugas --> UC8
+Petugas --> UC9
+
+Anggota --> UC1
+Anggota --> UC6
+Anggota --> UC7
+
+UC8 ..> UC10 : <<include>>
+UC8 ..> UC11 : <<include>>
+
+UC9 ..> UC11 : <<include>>
+UC12 ..> UC9 : <<extend>>
+
+@enduml

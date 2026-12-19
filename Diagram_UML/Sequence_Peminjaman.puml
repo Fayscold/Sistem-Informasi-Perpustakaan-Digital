@@ -1,0 +1,32 @@
+@startuml
+actor Anggota
+participant Petugas
+participant PerpustakaanService
+participant Buku
+participant Peminjaman
+
+Anggota -> Petugas : Mengajukan peminjaman buku
+Petugas -> PerpustakaanService : prosesPeminjaman()
+
+PerpustakaanService -> Buku : cekKetersediaan()
+
+alt Buku tersedia
+    Buku --> PerpustakaanService : true
+
+    create Peminjaman
+    PerpustakaanService -> Peminjaman : <<create>>
+
+    PerpustakaanService -> Buku : ubahStatus(false)
+    Buku --> PerpustakaanService : Status diperbarui
+
+    PerpustakaanService --> Petugas : Peminjaman berhasil
+    Petugas --> Anggota : Menyerahkan buku
+
+else Buku tidak tersedia
+    Buku --> PerpustakaanService : false
+
+    PerpustakaanService --> Petugas : BukuTidakTersediaException
+    Petugas --> Anggota : Memberitahukan buku tidak tersedia
+end
+
+@enduml

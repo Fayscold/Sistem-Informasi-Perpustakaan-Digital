@@ -1,0 +1,40 @@
+@startuml
+|Anggota|
+start
+:Datang ke perpustakaan;
+:Memilih buku yang ingin dipinjam;
+:Mengajukan peminjaman buku;
+
+|Petugas|
+:Menerima permintaan peminjaman;
+:Memeriksa data anggota;
+
+|Sistem|
+:Memeriksa ketersediaan buku;
+
+if (Buku tersedia?) then (Ya)
+    |Petugas|
+    :Menyetujui peminjaman;
+
+    |Sistem|
+    :Membuat data peminjaman;
+    :Mengubah status buku menjadi tidak tersedia;
+    :Menyimpan data transaksi;
+
+    |Petugas|
+    :Menyerahkan buku kepada anggota;
+
+    |Anggota|
+    :Menerima buku;
+    stop
+
+else (Tidak)
+    |Petugas|
+    :Memberitahukan bahwa buku tidak tersedia;
+
+    |Anggota|
+    :Menerima informasi;
+    stop
+endif
+
+@enduml

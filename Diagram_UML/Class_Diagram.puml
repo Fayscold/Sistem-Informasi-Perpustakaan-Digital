@@ -1,0 +1,117 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Model" {
+
+    abstract class User {
+        - idUser : int
+        - nama : String
+        - username : String
+        - password : String
+        + login() : boolean
+        + tampilkanMenu() : void
+    }
+
+    class Admin {
+    }
+
+    class Petugas {
+    }
+
+    class Anggota {
+    }
+
+    class Buku {
+        - idBuku : int
+        - judul : String
+        - penulis : String
+        - penerbit : String
+        - tahunTerbit : int
+        - tersedia : boolean
+        + cekKetersediaan() : boolean
+        + ubahStatus(status : boolean) : void
+        + getJudul() : String
+    }
+
+    abstract class Transaksi {
+        - idTransaksi : int
+        - tanggalTransaksi : LocalDate
+        + getJenisTransaksi() : String
+    }
+
+    class Peminjaman {
+        - tanggalPinjam : LocalDate
+        - tanggalJatuhTempo : LocalDate
+        - peminjam : Anggota
+        - buku : Buku
+        + getJenisTransaksi() : String
+        + hitungKeterlambatan() : int
+        + getBuku() : Buku
+    }
+
+    class Pengembalian {
+        - tanggalKembali : LocalDate
+        - jumlahDenda : double
+        - transaksi : Peminjaman
+        + getJenisTransaksi() : String
+        + hitungDenda() : double
+    }
+}
+
+package "Service" {
+
+    interface DapatDicari {
+        + cariBuku(kataKunci : String) : Buku
+    }
+
+    interface StrategiDenda {
+        + hitungDenda(hariTerlambat : int) : double
+    }
+
+    class DendaHarianStrategy {
+        - tarifPerHari : double
+        + hitungDenda(hariTerlambat : int) : double
+    }
+
+    class PerpustakaanService {
+        - strategiDenda : StrategiDenda
+        - daftarBuku : List<Buku>
+        + PerpustakaanService(daftarBuku : List<Buku>)
+        + setStrategiDenda(strategi : StrategiDenda) : void
+        + cariBuku(kataKunci : String) : Buku
+        + prosesPeminjaman() : Peminjaman
+        + prosesPengembalian() : Pengembalian
+    }
+}
+
+package "Exception" {
+
+    class BukuTidakTersediaException {
+    }
+
+    class TransaksiTidakDitemukanException {
+    }
+}
+
+User <|-- Admin
+User <|-- Petugas
+User <|-- Anggota
+
+Transaksi <|-- Peminjaman
+Transaksi <|-- Pengembalian
+
+DapatDicari <|.. PerpustakaanService
+StrategiDenda <|.. DendaHarianStrategy
+
+Anggota "1" -- "0..*" Peminjaman : melakukan
+Buku "1" -- "0..*" Peminjaman : dipinjam
+Peminjaman "1" -- "0..1" Pengembalian : dikembalikan
+
+PerpustakaanService "1" o-- "0..*" Buku : mengelola
+PerpustakaanService --> StrategiDenda : menggunakan
+
+PerpustakaanService ..> BukuTidakTersediaException
+PerpustakaanService ..> TransaksiTidakDitemukanException
+
+@enduml

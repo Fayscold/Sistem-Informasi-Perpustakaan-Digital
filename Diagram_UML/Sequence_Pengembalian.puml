@@ -1,0 +1,31 @@
+@startuml
+actor Anggota
+participant Petugas
+participant PerpustakaanService
+participant Peminjaman
+participant StrategiDenda
+participant Pengembalian
+participant Buku
+
+Anggota -> Petugas : Mengembalikan buku
+Petugas -> PerpustakaanService : prosesPengembalian()
+
+PerpustakaanService -> Peminjaman : hitungKeterlambatan()
+Peminjaman --> PerpustakaanService : hariTerlambat
+
+PerpustakaanService -> StrategiDenda : hitungDenda(hariTerlambat)
+StrategiDenda --> PerpustakaanService : jumlahDenda
+
+create Pengembalian
+PerpustakaanService -> Pengembalian : <<create>>
+
+PerpustakaanService -> Peminjaman : getBuku()
+Peminjaman --> PerpustakaanService : Buku
+
+PerpustakaanService -> Buku : ubahStatus(true)
+Buku --> PerpustakaanService : Status tersedia
+
+PerpustakaanService --> Petugas : Pengembalian berhasil
+Petugas --> Anggota : Menyampaikan informasi denda
+
+@enduml

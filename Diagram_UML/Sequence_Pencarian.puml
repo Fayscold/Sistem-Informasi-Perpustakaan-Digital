@@ -1,0 +1,17 @@
+@startuml
+actor Anggota
+participant PerpustakaanService
+participant Buku
+
+Anggota -> PerpustakaanService : cariBuku(kataKunci)
+
+PerpustakaanService -> Buku : getJudul()
+Buku --> PerpustakaanService : judulBuku
+
+alt Buku ditemukan
+    PerpustakaanService --> Anggota : Menampilkan informasi buku
+else Buku tidak ditemukan
+    PerpustakaanService --> Anggota : Menampilkan pesan buku tidak ditemukan
+end
+
+@enduml
